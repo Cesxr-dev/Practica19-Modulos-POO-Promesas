@@ -28,7 +28,7 @@ console.log("Iniciando peticion...");
 //La promesa se cumple entra al then
 obtenerUsuarios(false)
     .then((usuarios) => {
-        console.log("¡Éxito! Datos recibidos:", usuarios);
+        console.log("Exito! Datos recibidos:", usuarios);
     })
     .catch((error) => {
         console.error("Hubo un problema:", error);
@@ -37,11 +37,30 @@ obtenerUsuarios(false)
 //La promesa falla entra al catch
 obtenerUsuarios(true)
     .then((usuarios) => {
-        console.log("¡Éxito! Datos recibidos:", usuarios);
+        console.log("Exito! Datos recibidos:", usuarios);
     })
     .catch((error) => {
         console.error("Hubo un problema:", error);
     });
+
+
+
+async function ejecutarProceso() {
+    try {
+        console.log("Iniciando proceso con Async/Await...");
+        
+
+        const usuarios = await obtenerUsuarios(false); 
+        
+        console.log("Exito en Async/Await! Datos:", usuarios);
+        
+    } catch (error) {
+        // Si la promesa se rechaza
+        console.error("Se capturo un error en el bloque catch:", error);
+    }
+}
+
+ejecutarProceso();
 
 
 
